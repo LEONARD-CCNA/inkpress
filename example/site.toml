@@ -1,0 +1,9 @@
+title = "Notes from Roysambu"
+description = "Small things learnt while building software in Nairobi."
+url = "https://leonard-ccna.github.io/notes"
+author = "Leonard Kiprotich"
+posts_per_page = 2
+
+[[menu]]
+name = "About"
+link = "/about/"

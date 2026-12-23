@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if front %}{{ site.title }}{% else %}{{ title }} · {{ site.title }}{% endif %}</title>
+{% if description %}<meta name="description" content="{{ description }}">{% endif %}
+<link rel="canonical" href="{{ url }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:url" content="{{ url }}">
+<link rel="stylesheet" href="{{ base }}/style.css">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ base }}/feed.xml">
+</head>
+<body>
+<header class="top">
+<a class="name" href="{{ base }}/">{{ site.title }}</a>
+<nav>{% for m in site.menu %}<a href="{{ m.link }}">{{ m.name }}</a>{% endfor %}<a href="{{ base }}/tags/">Tags</a><a href="{{ base }}/feed.xml">RSS</a></nav>
+</header>
+<main>{% block main %}{% endblock %}</main>
+<footer>© {{ year }} {{ site.author or site.title }}</footer>
+{% if live %}<script src="/_inkpress/live.js"></script>{% endif %}
+</body>
+</html>

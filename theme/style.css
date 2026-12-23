@@ -1,0 +1,19 @@
+:root { --bg:#fffdf9; --ink:#23211d; --soft:#6b665c; --line:#e4dfd4; --link:#9a3412; --code:#f4f0e7; color-scheme:light dark }
+@media (prefers-color-scheme:dark) { :root { --bg:#191714; --ink:#ece7dd; --soft:#a49d90; --line:#37332c; --link:#f2a477; --code:#24211c } }
+* { box-sizing:border-box }
+body { margin:0 auto; max-width:700px; padding:0 20px; background:var(--bg); color:var(--ink); font:18px/1.65 Georgia,"Times New Roman",serif }
+.top,.meta,.pager,.tags,.contents,.taglist,footer { font-family:system-ui,sans-serif; font-size:15px }
+.top { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 20px; padding:22px 0; border-bottom:1px solid var(--line) }
+.name { font-weight:700; color:var(--ink); text-decoration:none } nav a+a { margin-left:18px }
+a { color:var(--link) } :focus-visible { outline:3px solid var(--link); outline-offset:3px }
+h1 { font-size:36px; line-height:1.2; margin:40px 0 8px } h2 { font-size:25px; line-height:1.3; margin:40px 0 8px } h3 { font-size:20px; margin:30px 0 6px }
+.meta { color:var(--soft); margin:0 0 20px } .lead { font-size:20px; color:var(--soft); margin-top:0 }
+.entry { margin:36px 0 } .entry h2 { margin:0 } .entry h2 a { color:var(--ink) } .entry .meta { margin:4px 0 8px } .entry p { margin:0 }
+img { max-width:100%; height:auto } blockquote { margin:24px 0; padding-left:20px; border-left:4px solid var(--line); color:var(--soft) }
+code { background:var(--code); padding:2px 5px; border-radius:4px; font:.85em/1.5 ui-monospace,Menlo,Consolas,monospace } pre { background:var(--code); padding:16px; border-radius:8px; overflow-x:auto } pre code { padding:0; background:none }
+table { display:block; overflow-x:auto; border-collapse:collapse; margin:24px 0 } th,td { padding:8px 16px 8px 0; border-bottom:1px solid var(--line); text-align:left }
+.contents { background:var(--code); border-radius:8px; padding:12px 18px; margin:0 0 28px } .contents ol { list-style:none; margin:0; padding:0 } .contents .l3 { padding-left:18px }
+.contents a+a,.tags a+a { margin-left:0 } .tags { display:flex; flex-wrap:wrap; gap:8px; margin:36px 0 0 } .tags a { padding:3px 12px; border:1px solid var(--line); border-radius:99px; text-decoration:none }
+.taglist { padding:0; list-style:none; font-size:18px } .taglist .meta { margin-left:6px }
+.pager { display:flex; justify-content:space-between; gap:20px; margin:48px 0 0; padding-top:18px; border-top:1px solid var(--line) } .pager a+a { margin:0 } .pager span { color:var(--soft) }
+footer { color:var(--soft); margin:56px 0 28px }

@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install stable --profile minimal -c clippy -c rustfmt && rustup default stable
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - name: Build the example, and check its feed and sitemap with another program
+        run: |
+          cargo run --release -- help || true
+          cd example && ../target/release/inkpress build
+          sudo apt-get install -y --no-install-recommends libxml2-utils > /dev/null
+          xmllint --noout public/feed.xml public/sitemap.xml
+      - name: Two thousand posts
+        run: |
+          mkdir -p big/posts && cd big
+          printf 'title = "Big"\nurl = "https://example.com"\n' > site.toml
+          for i in $(seq 2000); do
+            printf -- '---\ntitle: Post %s\ndate: 2026-01-%02d\ntags: [t%s]\n---\n\n## One\n\nSome *words* here.\n\n## Two\n\nMore [words](/post-1/).\n' $i $((i % 28 + 1)) $((i % 50)) > posts/post-$i.md
+          done
+          ../target/release/inkpress build

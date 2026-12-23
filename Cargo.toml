@@ -1,0 +1,17 @@
+[package]
+name = "inkpress"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Turns a folder of Markdown posts into a fast blog"
+license = "MIT"
+repository = "https://github.com/LEONARD-CCNA/inkpress"
+
+[dependencies]
+minijinja = { version = "3.1.0", default-features = false, features = ["builtins", "multi_template", "serde", "std_collections", "debug"] }
+pulldown-cmark = { version = "0.13.6", default-features = false, features = ["html"] }
+serde = { version = "1.0.230", features = ["derive"] }
+toml = "1.2.3"
+
+[lints.rust]
+unsafe_code = "forbid"

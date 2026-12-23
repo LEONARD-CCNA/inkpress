@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block main %}<h1>Tags</h1>
+{% if tags %}<ul class="taglist">{% for t in tags %}<li><a href="{{ t.link }}">{{ t.name }}</a> <span class="meta">{{ t.count }}</span></li>{% endfor %}</ul>{% else %}<p>No tags yet.</p>{% endif %}{% endblock %}

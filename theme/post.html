@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+<h1>{{ post.title }}</h1>
+<p class="meta"><time datetime="{{ post.date }}">{{ post.date_long }}</time> · {{ post.minutes }} min read{% if post.updated_long %} · updated {{ post.updated_long }}{% endif %}{% if post.draft %} · <strong>draft</strong>{% endif %}</p>
+{% if post.headings|length > 2 %}<nav class="contents" aria-label="Contents"><ol>{% for h in post.headings %}<li class="l{{ h.level }}"><a href="#{{ h.id }}">{{ h.text }}</a></li>{% endfor %}</ol></nav>{% endif %}
+{{ post.html|safe }}
+{% if post.tags %}<p class="tags">{% for t in post.tags %}<a href="{{ t.link }}">{{ t.name }}</a>{% endfor %}</p>{% endif %}
+</article>
+<nav class="pager">{% if older %}<a href="{{ older.link }}">← {{ older.title }}</a>{% endif %}<span></span>{% if newer %}<a href="{{ newer.link }}">{{ newer.title }} →</a>{% endif %}</nav>
+{% endblock %}
